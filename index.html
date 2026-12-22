@@ -53,7 +53,7 @@ header{background:var(--sky);padding:44px 0 160px}
 .show{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 16px;align-content:start}
 .date{background:var(--c);color:var(--dot);border-radius:16px;text-align:center;padding:10px 0;line-height:1.2;font-weight:600;align-self:start}.date .big{display:block;font-size:34px}
 .show h3{margin-bottom:4px}.when{font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.tags span{background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:2px 9px;font-size:14px}.tags .ar{display:inline-flex;align-items:center;gap:6px}.tags .ar i{width:11px;height:11px;border-radius:4px;background:var(--c)}.tags .fr{background:var(--butter);border-color:transparent}.tags .ck{background:var(--pink);border-color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.tags span{background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:2px 9px;font-size:14px}.tags .ar{display:inline-flex;align-items:center;gap:6px}.tags .ar i{width:11px;height:11px;border-radius:4px;background:var(--c)}.tags .mj{background:var(--ink);color:var(--bg);border-color:var(--ink)}.moved{font-weight:600;margin-top:8px}.tags .fr{background:var(--butter);border-color:transparent}.tags .ck{background:var(--pink);border-color:transparent}
 .note{color:var(--soft);font-size:15px;margin-top:6px}
 .act{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;border-top:1.5px solid var(--line);margin-top:10px;padding-top:8px}
 .act a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-thickness:1.5px;text-underline-offset:4px}
@@ -78,7 +78,7 @@ footer{background:var(--pink);margin-top:64px;padding:40px 0}.foot{display:grid;
 <main class="in">
   <div class="lift"><section class="panel" id="next" aria-label="Next show"></section><section class="panel" id="cal" aria-label="Calendar"></section></div>
   <p class="alert" id="alert" role="alert" hidden></p>
-  <div class="tools"><div class="row"><button id="weekend" aria-pressed="false">This weekend</button><div class="row" id="areas" role="group" aria-label="Area"></div></div><div class="row">
+  <div class="tools"><div class="row"><button id="weekend" aria-pressed="false">This weekend</button><button id="major" aria-pressed="false">Major shows</button><div class="row" id="areas" role="group" aria-label="Area"></div></div><div class="row">
     <input id="q" type="search" placeholder="Search show or venue" aria-label="Search show or venue">
     <select id="city" aria-label="City"></select>
     <select id="type" aria-label="Card type"><option value="">All card types</option><option>Pokémon &amp; TCG</option><option>Sports</option></select>
@@ -101,7 +101,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#
 const mq=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
 const label=()=>{$('theme').textContent=dark()?'Light mode':'Dark mode';document.querySelector('meta[name=theme-color]').content=dark()?'#232b4a':'#cfe5ff'};
 $('theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('bc-theme',root.dataset.theme)}catch{}label()};mq.addEventListener('change',label);label();
-const warn=t=>{$('alert').textContent=t;$('alert').hidden=false};
+const warn=t=>{const o=$('alert').textContent;if(!o.includes(t))$('alert').textContent=(o+' '+t).trim();$('alert').hidden=false};
 if(typeof SHOWS==='undefined'||typeof VENUES==='undefined'||!SHOWS.length){
   document.querySelector('.lift').hidden=document.querySelector('.tools').hidden=$('jump').hidden=$('checked').parentNode.hidden=true;
   document.querySelector('main').style.paddingTop='1px';warn('The show list couldn’t load. Refresh the page, or try again in a few minutes.');break app}
@@ -114,8 +114,23 @@ const live=d=>d[0]>today||d[0]===today&&(!d[2]||d[2]>clock);
 // Cities not named here count as Lower Mainland.
 const AREAS={main:['Lower Mainland',[]],island:['Vancouver Island',['Victoria','Sidney','Langford','Duncan','Nanaimo','Parksville','Courtenay','Comox','Campbell River','Port Alberni']],interior:['Interior',['Kelowna','West Kelowna','Vernon','Penticton','Kamloops','Salmon Arm','Cranbrook','Nelson','Williams Lake']],north:['Northern BC',['Prince George','Prince Rupert','Terrace','Fort St. John','Dawson Creek','Quesnel']]};
 const areaOf=c=>Object.keys(AREAS).find(k=>AREAS[k][1].includes(c))||'main';
-const all=SHOWS.filter(s=>VENUES[s.venue]&&s.days?.length).map(s=>({...s,id:s.name+s.venue+s.days[0][0],slug:s.name.normalize('NFD').toLowerCase().replace(/[^a-z0-9 -]/g,'').trim().replace(/[ -]+/g,'-')+'-'+s.days[0][0],v:VENUES[s.venue],area:areaOf(VENUES[s.venue][2]),left:s.days.filter(live)})).filter(s=>s.left.length).sort((a,b)=>(a.left[0][0]+(a.left[0][1]||'99')).localeCompare(b.left[0][0]+(b.left[0][1]||'99')));
+const all=SHOWS.filter(s=>VENUES[s.venue]&&s.days?.length).map(s=>({...s,slug:s.name.normalize('NFD').toLowerCase().replace(/[^a-z0-9 -]/g,'').trim().replace(/[ -]+/g,'-')+'-'+s.days[0][0],v:VENUES[s.venue],major:typeof MAJOR!=='undefined'&&MAJOR.includes(s.name),area:areaOf(VENUES[s.venue][2]),left:s.days.filter(live)})).filter(s=>s.left.length).sort((a,b)=>(a.left[0][0]+(a.left[0][1]||'99')).localeCompare(b.left[0][0]+(b.left[0][1]||'99')));
+// Saved shows. Each keeps its name and dates, so a save can follow a show whose date changes.
 let saved=[];try{saved=JSON.parse(localStorage.getItem('bc-saved'))||[]}catch{}
+const dates=n=>all.filter(s=>s.name===n).flatMap(s=>s.days.map(d=>d[0]));
+const store=()=>{try{localStorage.setItem('bc-saved',JSON.stringify(saved))}catch{}};
+// Saves from before 2026-12-22 were plain text: name, venue key and first date run together.
+saved=(Array.isArray(saved)?saved:[]).map(x=>{if(typeof x!=='string')return x;const d=x.slice(-10),s=SHOWS.find(s=>x.startsWith(s.name+s.venue));return s&&{name:s.name,days:[d],seen:dates(s.name)}}).filter(x=>x?.name&&x.days?.some(d=>d>=today));
+const gone=[];
+if(!window.listBroken)for(const x of saved){
+  const up=x.days.filter(d=>d>=today),same=all.filter(s=>s.name===x.name);
+  let s=same.find(s=>s.days.some(d=>up.includes(d[0])));
+  if(!s){const off=s=>Math.abs(D(s.left[0][0])-D(up[0]))/864e5; // moved: the closest date that wasn't listed before
+    s=same.filter(s=>s.left.every(d=>!x.seen?.includes(d[0]))&&off(s)<=60).sort((a,b)=>off(a)-off(b))[0];if(s)x.was=up[0]}
+  if(s){x.to=s.slug;x.days=s.days.map(d=>d[0]);x.seen=dates(x.name);delete x.told}
+  else{delete x.to;const t=`${x.name} on ${fmt(up[0],{weekday:'short',month:'short',day:'numeric'})}`;gone.push(t);if(!x.told){x.told=true;warn(`You saved ${t}, but it’s no longer on the list. Check with the organizer.`)}}}
+saved=saved.filter((x,i)=>!x.to||saved.findIndex(y=>y.to===x.to)===i);if(saved.length&&!window.listBroken)store();
+const kept=s=>saved.find(x=>x.to===s.slug);
 const WHERE={main:'in the Lower Mainland',island:'on Vancouver Island',interior:'in the Interior',north:'in the North'};
 let pick='',area='';try{const a=localStorage.getItem('bc-area');if(all.some(s=>s.area===a))area=a}catch{}
 const keep=()=>{try{area?localStorage.setItem('bc-area',area):localStorage.removeItem('bc-area')}catch{}};
@@ -128,17 +143,19 @@ else if((D(today)-D(CHECKED))/864e5>14)warn(`This list was last checked on ${che
 const iso=d=>d.toLocaleDateString('sv-SE'),plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
 const wd=D(today).getDay(),fri=plus(today,wd===0?-2:5-wd),sun=plus(fri,2),wknd=d=>d>=fri&&d<=sun;
 const on=i=>$(i).getAttribute('aria-pressed')==='true';
-const match=s=>{const q=$('q').value.trim().toLowerCase();return(!q||(s.name+' '+s.v.join(' ')).toLowerCase().includes(q))&&(!area||s.area===area)&&(!$('city').value||s.v[2]===$('city').value)&&(!$('type').value||s.types.includes($('type').value))&&(!on('weekend')||s.left.some(d=>wknd(d[0])))&&(!on('free')||s.price==='Free')&&(!on('saved')||saved.includes(s.id))};
+const match=s=>{const q=$('q').value.trim().toLowerCase();return(!q||(s.name+' '+s.v.join(' ')).toLowerCase().includes(q))&&(!area||s.area===area)&&(!$('city').value||s.v[2]===$('city').value)&&(!$('type').value||s.types.includes($('type').value))&&(!on('weekend')||s.left.some(d=>wknd(d[0])))&&(!on('free')||s.price==='Free')&&(!on('saved')||kept(s))&&(!on('major')||s.major)};
 const gcal=(s,d)=>{const c=d[0].replaceAll('-',''),n=D(d[0]);n.setDate(n.getDate()+1);const e=n.toLocaleDateString('sv-SE').replaceAll('-','');
   const dates=d[1]?`${c}T${d[1].replace(':','')}00/${c}T${d[2].replace(':','')}00`:`${c}/${e}`;
   return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:s.name,dates,ctz:'America/Vancouver',location:s.v.join(', ')+', BC',details:s.url})};
+// Three or more days with the same hours are shown as one line of dates.
+const whens=s=>s.left.length>2&&new Set(s.left.map(hours)).size===1?[s.left.map(d=>`<span style="white-space:nowrap">${day(d[0])}</span>`).join(' · '),hours(s.left[0])+(s.left[0][1]?' each day':'')]:s.left.map(d=>`${s.left.length>1?day(d[0])+', ':''}${hours(d)}`);
 const row=s=>{const f=s.left[0][0],many=s.left.length>1;return`<article class="show" id="${s.slug}"><div class="date" style="--c:var(--${s.area})">${fmt(f,{weekday:'short'})}<span class="big">${+f.slice(8)}</span>${fmt(f,{month:'short'})}</div>
-<div><h3>${esc(s.name)}</h3>${s.left.map(d=>`<p class="when">${many?day(d[0])+', ':''}${hours(d)}</p>`).join('')}
+<div><h3>${esc(s.name)}</h3>${whens(s).map(t=>`<p class="when">${t}</p>`).join('')}${kept(s)?.was?`<p class="moved">Date changed. You saved this for ${day(kept(s).was)}.</p>`:''}
 <p>${esc(s.v[0])}<br>${esc(s.v[1])}, ${esc(s.v[2])}</p>
-<div class="tags"><span class="ar" style="--c:var(--${s.area})"><i></i>${AREAS[s.area][0]}</span><span${s.price==='Free'?' class="fr"':''}>${s.price==='Free'?'Free entry':esc(s.price||'Admission not listed')}</span>${s.types.map(t=>`<span>${esc(t)}</span>`).join('')}${s.src==='directory'?'<span class="ck">Directory listing only</span>':s.src==='vendor'?'<span class="ck">From a vendor’s schedule</span>':''}</div>
+<div class="tags">${s.major?'<span class="mj">Major show</span>':''}<span class="ar" style="--c:var(--${s.area})"><i></i>${AREAS[s.area][0]}</span><span${s.price==='Free'?' class="fr"':''}>${s.price==='Free'?'Free entry':esc(s.price||'Admission not listed')}</span>${s.types.map(t=>`<span>${esc(t)}</span>`).join('')}${s.src==='directory'?'<span class="ck">Directory listing only</span>':s.src==='vendor'?'<span class="ck">From a vendor’s schedule</span>':''}</div>
 ${s.note?`<p class="note">${esc(s.note)}</p>`:''}</div>
-<div class="act"><a href="${esc(s.url)}" target="_blank" rel="noopener">Show page</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.v.join(', ')+', BC')}" target="_blank" rel="noopener">Directions</a><details><summary>Add to calendar</summary><div>${s.left.map(d=>`<a href="${esc(gcal(s,d))}" target="_blank" rel="noopener">Google${many?', '+fmt(d[0],{month:'short',day:'numeric'}):''}</a>`).join('')}<button data-ics="${s.slug}">Apple or Outlook</button></div></details>
-<span class="end"><button data-share="${s.slug}" aria-label="Share ${esc(s.name)}, ${day(f)}">Share</button><button data-save="${esc(s.id)}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${esc(s.name)}, ${day(f)}">${saved.includes(s.id)?'Saved':'Save'}</button></span></div></article>`};
+<div class="act"><a href="${esc(s.url)}" target="_blank" rel="noopener">Show page</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.v.join(', ')+', BC')}" target="_blank" rel="noopener">Directions</a><details><summary>Add to calendar</summary><div>${s.left.map(d=>`<a href="${esc(gcal(s,d))}" target="_blank" rel="noopener">Google${many?', '+fmt(d[0],{month:'short',day:'numeric'}):''}</a>`).join('')}<button data-ics="${s.slug}">Apple or Outlook${many?', all dates':''}</button></div></details>
+<span class="end"><button data-share="${s.slug}" aria-label="Share ${esc(s.name)}, ${day(f)}">Share</button><button data-save="${s.slug}" aria-pressed="${!!kept(s)}" aria-label="Save ${esc(s.name)}, ${day(f)}">${kept(s)?'Saved':'Save'}</button></span></div></article>`};
 // Calendar file for Apple Calendar and Outlook. Times are local, as printed on the page.
 const ics=s=>{const t=x=>String(x).replace(/([\\,;])/g,'\\$1'),c=x=>x.replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
   const l=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BC Card Shows//EN',...s.left.flatMap(d=>['BEGIN:VEVENT',`UID:${s.slug}-${d[0]}@bc-card-shows`,`DTSTAMP:${stamp}`,...(d[1]?[`DTSTART:${c(d[0])}T${d[1].replace(':','')}00`,`DTEND:${c(d[0])}T${d[2].replace(':','')}00`]:[`DTSTART;VALUE=DATE:${c(d[0])}`,`DTEND;VALUE=DATE:${c(plus(d[0],1))}`]),`SUMMARY:${t(s.name)}`,`LOCATION:${t(s.v.join(', ')+', BC')}`,`URL:${s.url}`,'END:VEVENT']),'END:VCALENDAR'];
@@ -146,7 +163,7 @@ const ics=s=>{const t=x=>String(x).replace(/([\\,;])/g,'\\$1'),c=x=>x.replaceAll
 const step=n=>{const d=D(month+'-01');d.setMonth(d.getMonth()+n);return d.toLocaleDateString('sv-SE').slice(0,7)};
 const fill=a=>a.length<2?`var(--${a[0]})`:`linear-gradient(120deg,${a.map((k,i)=>`var(--${k}) ${i*100/a.length}% ${(i+1)*100/a.length}%`).join(',')})`;
 const maps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.v.join(', ')+', BC');
-const next=()=>{const s0=all.find(s=>!area||s.area===area),away=s0?Math.round((D(s0.left[0][0])-D(today))/864e5):0;$('next').innerHTML=s0?`<span>Next up${area?' '+WHERE[area]:''}, ${away<1?'today':away<2?'tomorrow':`in ${away} days`}</span><span class="big">${esc(s0.name)}</span>${s0.left.map(d=>`<b>${day(d[0])}, ${hours(d)}</b>`).join('')}<span>${esc(s0.v[0])}, ${esc(s0.v[2])}</span><div class="go"><a href="${esc(s0.url)}" target="_blank" rel="noopener">Show page</a><a href="${maps(s0)}" target="_blank" rel="noopener">Directions</a></div>`:'No upcoming shows on the list.';};
+const next=()=>{const s0=all.find(s=>!area||s.area===area),away=s0?Math.round((D(s0.left[0][0])-D(today))/864e5):0;$('next').innerHTML=s0?`<span>Next up${area?' '+WHERE[area]:''}, ${away<1?'today':away<2?'tomorrow':`in ${away} days`}</span><span class="big">${esc(s0.name)}</span>${(s0.left.length>1?whens(s0):[`${day(s0.left[0][0])}, ${hours(s0.left[0])}`]).map(t=>`<b>${t}</b>`).join('')}<span>${esc(s0.v[0])}, ${esc(s0.v[2])}</span><div class="go"><a href="${esc(s0.url)}" target="_blank" rel="noopener">Show page</a><a href="${maps(s0)}" target="_blank" rel="noopener">Directions</a></div>`:'No upcoming shows on the list.';};
 // Show the first month with a match when the one on screen has none.
 const sync=()=>{const m=all.filter(match).flatMap(s=>s.left.map(d=>d[0].slice(0,7))).sort();if(m.length&&!m.includes(month))month=m[0]};
 const draw=()=>{
@@ -156,8 +173,8 @@ const draw=()=>{
   const first=D(month+'-01').getDay(),len=new Date(+month.slice(0,4),+month.slice(5),0).getDate();
   $('areas').innerHTML=Object.keys(AREAS).filter(k=>all.some(s=>s.area===k)).map(k=>`<button class="area" data-a="${k}" aria-pressed="${area===k}" style="--c:var(--${k})"><i></i>${AREAS[k][0]}</button>`).join('');
   $('cal').innerHTML=`<div class="nav"><button data-m="-1" aria-label="Previous month" ${month<=today.slice(0,7)?'disabled':''}>‹</button><h2>${fmt(month+'-01',{month:'long',year:'numeric'})}</h2><button data-m="1" aria-label="Next month" ${month>=last?'disabled':''}>›</button></div><div class="grid">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>`<span>${x}</span>`).join('')}${'<span class="d"></span>'.repeat(first)}${Array.from({length:len},(_,i)=>{const d=month+'-'+String(i+1).padStart(2,'0');return n[d]?`<button data-d="${d}" style="background:${fill([...new Set(n[d])])}" aria-pressed="${pick===d}" aria-label="${day(d)}, ${n[d].length} show${n[d].length>1?'s':''}, ${[...new Set(n[d])].map(k=>AREAS[k][0]).join(' and ')}">${i+1}</button>`:`<span class="d${d===today?' now':''}">${i+1}</span>`}).join('')}</div>`;
-  $('count').textContent=`${list.length} upcoming show${list.length===1?'':'s'}${area?' '+WHERE[area]:''}${pick?' on '+day(pick):on('weekend')?`, ${day(fri)} to ${day(sun)}`:''}`+($('type').value?'. Shows that don’t list their card types are hidden.':'');
-  const used=['weekend','free','saved'].filter(on).length+['q','city','type'].filter(i=>$(i).value.trim()).length+!!area+!!pick;$('tofilters').textContent='Filters'+(used?` (${used})`:'');
+  $('count').textContent=`${list.length} upcoming show${list.length===1?'':'s'}${area?' '+WHERE[area]:''}${pick?' on '+day(pick):on('weekend')?`, ${day(fri)} to ${day(sun)}`:''}`+($('type').value&&all.some(s=>!s.types.length)?'. Shows that don’t list their card types are hidden.':'')+(on('saved')&&gone.length?`. No longer listed: ${gone.join('; ')}`:'');
+  const used=['weekend','major','free','saved'].filter(on).length+['q','city','type'].filter(i=>$(i).value.trim()).length+!!area+!!pick;$('tofilters').textContent='Filters'+(used?` (${used})`:'');
   $('months').innerHTML=[...new Set(list.map(s=>s.left[0][0].slice(0,7)))].map(m=>`<button data-j="${m}" aria-label="${fmt(m+'-01',{month:'long',year:'numeric'})}">${fmt(m+'-01',{month:'short'})}</button>`).join('');
   const g={};list.forEach(s=>(g[fmt(s.left[0][0],{month:'long',year:'numeric'})]??=[]).push(s));
   $('list').innerHTML=Object.entries(g).map(([k,a])=>`<section class="month" id="m-${a[0].left[0][0].slice(0,7)}"><h2>${k}</h2><div class="shows">${a.map(row).join('')}</div></section>`).join('')||'<p class="none">No shows match. Try clearing the filters.</p>';
@@ -165,9 +182,9 @@ const draw=()=>{
 for(const i of['q','city','type'])$(i).addEventListener('input',()=>{pick='';if(i==='city'&&area&&$(i).value&&areaOf($(i).value)!==area){area='';keep()}sync();draw()});
 $('tofilters').onclick=()=>document.querySelector('.tools').scrollIntoView();
 $('months').onclick=e=>{const m=e.target.dataset.j;if(m)$('m-'+m).scrollIntoView()};
-for(const i of['weekend','free','saved'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',!on(i));if(i==='weekend'&&on(i))month=(all.flatMap(s=>s.left).map(d=>d[0]).filter(wknd).sort()[0]||fri).slice(0,7);pick='';sync();draw()};
+for(const i of['weekend','major','free','saved'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',!on(i));if(i==='weekend'&&on(i))month=(all.flatMap(s=>s.left).map(d=>d[0]).filter(wknd).sort()[0]||fri).slice(0,7);pick='';sync();draw()};
 $('areas').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;area=area===a?'':a;keep();$('city').value='';pick='';sync();draw();$('areas').querySelector(`[data-a="${a}"]`).focus()};
-const reset=()=>{for(const i of['q','city','type'])$(i).value='';for(const i of['weekend','free','saved'])$(i).setAttribute('aria-pressed',false);area=pick='';month=all[0].left[0][0].slice(0,7);draw()};
+const reset=()=>{for(const i of['q','city','type'])$(i).value='';for(const i of['weekend','major','free','saved'])$(i).setAttribute('aria-pressed',false);area=pick='';month=all[0].left[0][0].slice(0,7);draw()};
 $('clear').onclick=()=>{reset();keep()};
 $('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.d?`[data-d="${b.dataset.d}"]`:`[data-m="${b.dataset.m}"]`;if(b.dataset.m)month=step(+b.dataset.m);else pick=pick===b.dataset.d?'':b.dataset.d;draw();$('cal').querySelector(k)?.focus()};
 $('list').onclick=async e=>{const b=e.target.closest('button'),find=k=>all.find(s=>s.slug===k);
@@ -175,13 +192,13 @@ $('list').onclick=async e=>{const b=e.target.closest('button'),find=k=>all.find(
   if(b?.dataset.share){const s=find(b.dataset.share),url=location.origin+location.pathname+'#'+s.slug;
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:s.name,text:`${s.name}, ${day(s.left[0][0])}, ${s.v[2]}`,url})}catch{}return}
     try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch{history.replaceState(null,'',url);b.textContent='Link is in the address bar'}setTimeout(()=>b.textContent='Share',2500);return}
-  const i=b?.dataset.save;if(!i)return;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem('bc-saved',JSON.stringify(saved))}catch{}draw();[...document.querySelectorAll('[data-save]')].find(b=>b.dataset.save===i)?.focus()};
-// Event details for search engines. Shows known only from a directory, or with a doubtful date, are left out.
+  const i=b?.dataset.save;if(!i)return;const s=find(i);saved=kept(s)?saved.filter(x=>x.to!==i):[...saved,{name:s.name,days:s.days.map(d=>d[0]),seen:dates(s.name),to:i}];store();draw();[...document.querySelectorAll('[data-save]')].find(b=>b.dataset.save===i)?.focus()};
+// Event details for search engines. Dates that aren't back to back are separate events. Shows known only from a directory, or with a doubtful date, are left out.
 const when=(d,t)=>t?`${d}T${t}:00`:d,ld=document.createElement('script');ld.type='application/ld+json';
-ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':all.filter(s=>s.src!=='directory'&&!/typo/i.test(s.note)).map(s=>{const a=s.left[0],z=s.left.at(-1),timed=s.left.every(d=>d[1]&&d[2]);return{'@type':'Event',name:s.name,startDate:when(a[0],timed&&a[1]),endDate:when(z[0],timed&&z[2]),eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:s.v[0],address:{'@type':'PostalAddress',streetAddress:s.v[1],addressLocality:s.v[2],addressRegion:'BC',addressCountry:'CA'}},url:location.origin+location.pathname+'#'+s.slug,sameAs:s.url,...(s.price==='Free'?{isAccessibleForFree:true}:{})}})});
+ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':all.filter(s=>s.src!=='directory'&&!/typo/i.test(s.note)).flatMap(s=>s.left.reduce((g,d)=>{const l=g.at(-1);l&&plus(l.at(-1)[0],1)===d[0]?l.push(d):g.push([d]);return g},[]).map(run=>[s,run])).map(([s,run])=>{const a=run[0],z=run.at(-1),timed=run.every(d=>d[1]&&d[2]);return{'@type':'Event',name:s.name,startDate:when(a[0],timed&&a[1]),endDate:when(z[0],timed&&z[2]),eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:s.v[0],address:{'@type':'PostalAddress',streetAddress:s.v[1],addressLocality:s.v[2],addressRegion:'BC',addressCountry:'CA'}},url:location.origin+location.pathname+'#'+s.slug,sameAs:s.url,...(s.price==='Free'?{isAccessibleForFree:true}:{})}})});
 document.head.append(ld);
 // A link such as #burnaby-card-show-2027-01-24 opens that show.
-const open=()=>{let k;try{k=decodeURIComponent(location.hash.slice(1))}catch{}if(!k)return;reset();const el=all.some(s=>s.slug===k)&&$(k);
+const open=()=>{let k;try{k=decodeURIComponent(location.hash.slice(1))}catch{}if(!k)return;reset();const to=all.find(s=>s.slug===k)||all.find(s=>s.slug.slice(0,-10)===k.slice(0,-10)&&s.days.some(d=>d[0]===k.slice(-10))),el=to&&$(to.slug);
   if(!el){warn('The show in that link is over, or its date has changed. Here’s everything coming up.');return}
   el.classList.add('hit');const go=()=>el.scrollIntoView({block:'center',behavior:'instant'});go();document.fonts?.ready.then(go)};
 sync();draw();open();addEventListener('hashchange',open);

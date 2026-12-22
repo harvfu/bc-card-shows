@@ -2,6 +2,9 @@
 // days: [date, opens, closes] in 24h BC time; leave the times out if they aren't announced.
 // src: "organizer" = seen on the organizer's own page/poster/ticket page, "directory" = third-party listing only,
 //      "vendor" = on the schedule of a shop that has a table there, not yet seen from the organizer.
+// A show that runs on several separate days a month at one venue gets one entry per month, with all its days listed.
+// MAJOR: names of the big events (about 200 tables or more, or a large multi-day convention). They get a "Major show" label.
+const MAJOR = ["HobbyCon", "Collecttopia", "Vancity Card Show", "Mega Miraj"];
 const CHECKED = "2026-12-21";
 const VENUES = {
   casino:   ["Grand Villa Casino Conference Centre", "4331 Dominion St", "Burnaby"],
@@ -22,6 +25,7 @@ const VENUES = {
   canada:   ["Canada Place", "999 Canada Place", "Vancouver"],
   vcc:      ["Vancouver Convention Centre", "1055 Canada Place", "Vancouver"],
   capri:    ["Coast Capri Hotel", "1171 Harvey Ave", "Kelowna"],
+  squamish: ["Roundhouse Martial Arts & Fitness, 2nd floor", "38147 Cleveland Ave", "Squamish"],
   winspear: ["Mary Winspear Centre", "2243 Beacon Ave", "Sidney"],
 };
 const T = "Pokémon & TCG", S = "Sports";
@@ -40,19 +44,26 @@ for (const d of ["2027-01-10", "2027-02-07"])
   add("Metro Vancouver Card Show", "croatian", [[d, "11:00", "16:00"]], "Free", [T, S], "organizer", "https://bossashows.com/metro-vancouver-card-show/", "Free parking.");
 add("Cards for Care charity show", "aria", [["2027-01-10", "11:00", "18:00"]], "Free", [T, S], "organizer", "https://www.vwcc.ca/", "Charity raffle and grading booths.");
 for (const d of ["2027-01-17", "2027-03-14"])
-  add("Guildford Card Show", "sheraton", [[d]], "Free or $5, alternates monthly", [], "organizer", "https://metamiraj.com/our-shows/");
+  add("Guildford Card Show", "sheraton", [[d, "11:00", "17:00"]], "Free or $5, alternates monthly", [T], "organizer", "https://metamiraj.com/our-shows/", "Kids 10 and under free. The organizer's home page says entry is free.");
 for (const d of ["2027-01-24", "2027-02-21"])
   add("Burnaby Card Show", "bonsor", [[d, "10:00", "16:00"]], "Paid; December was $15 plus fees, $20 at the door", [T, S], "organizer", "https://bossashows.com/bossa-productions-burnaby-card-show/", "Second floor. Free parking.");
 add("Mega Miraj", "aria", [["2027-02-06", "11:00", "18:00"], ["2027-02-07", "11:00", "18:00"]], "Free", [T, S], "organizer", "https://metamiraj.com/megamiraj/", "Paid VIP tickets get in at 10 am. Closing time comes from a directory.");
-add("PokeKon-Fest", "exec", [["2027-02-20", "10:00", "17:00"]], "", [T], "organizer", "https://www.eventbrite.com/e/pokekon-fest-all-pokemon-show-vancouver-british-columbia-tickets-1999370936292", "All Pokémon.");
+add("PokeKon-Fest", "exec", [["2027-02-20", "10:00", "17:00"]], "Tickets from $13.33", [T], "organizer", "https://www.eventbrite.com/e/pokekon-fest-all-pokemon-show-vancouver-british-columbia-tickets-1999370936292", "All Pokémon.");
 add("The Vault Card Show", "flea", [["2027-02-21"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/");
 add("The Vault Card Show", "round", [["2027-03-21"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/");
 add("Okanagan Collectors Fest", "capri", [["2027-02-20", "09:00", "16:00"], ["2027-02-21", "09:00", "16:00"]], "Free", [T, S], "organizer", "https://www.vaultedgems.com/show");
 add("HobbyCon", "nest", [["2027-02-26"], ["2027-02-27"], ["2027-02-28"]], "", [T], "vendor", "https://gen2cards.com/pages/card-shows", "Listed by two BC shops with tables there. Hours and tickets not found yet.");
 add("Collecttopia", "canada", [["2027-06-25", "14:00", "20:00"], ["2027-06-26", "10:00", "20:00"], ["2027-06-27", "10:00", "20:00"]], "Paid; see the ticket page", [T], "organizer", "https://www.collecttopia.ca/ticketing", "Over 500 vendor tables, panels and creator meet and greets. Kids 6 and under free with an adult.");
 add("Vancity Card Show", "vcc", [["2027-09-10", "14:00", "20:00"], ["2027-09-11"], ["2027-09-12"]], "", [T, S], "directory", "https://canadacardshows.com/shows/vancity-card-show-vancouver/", "The organizer's site still shows 2026, so treat these dates as tentative.");
-add("The Killarney Card Show", "killarney", [["2027-04-04", "11:00", "17:00"]], "", [], "directory", "https://sportscardsnearme.ca/shows/the-killarney-card-show-vancouver-2027-04-04/");
-for (const d of ["2027-01-09", "2027-01-17", "2027-01-23", "2027-02-06", "2027-02-14", "2027-02-21", "2027-02-27", "2027-03-21", "2027-03-27", "2027-04-04", "2027-04-10", "2027-04-18", "2027-04-24"])
-  add("Coastal Collector's Market", "ukr", [[d, "10:00", "15:00"]], "", [], "directory", `https://sportscardsnearme.ca/shows/coastal-collector-s-market-collectribles-show-victoria-${d}/`);
+add("The Killarney Card Show", "killarney", [["2027-04-04", "11:00", "17:00"]], "Free", [T], "directory", "https://cardshows.gg/events/the-killarney-card-show-vancouver-2027-04-04", "In the gymnasium.");
+add("Sea to Sky Pokemon Card Show", "squamish", [["2027-01-09", "12:00", "15:00"]], "Free", [T], "directory", "https://canadacardshows.com/shows/sea-to-sky-pokemon-card-show-squamish/", "About 50 vendor tables. Free parking.");
+// Coastal's dates, hours and free entry are all on the organizer's 2027 poster (the Facebook link).
+const COASTAL = "https://www.facebook.com/photo/?fbid=122138895099339562&set=a.122096079063339562";
+for (const days of [
+  ["2027-01-09", "2027-01-17", "2027-01-23"],
+  ["2027-02-06", "2027-02-14", "2027-02-21", "2027-02-27"],
+  ["2027-03-06", "2027-03-07", "2027-03-21", "2027-03-27"],
+  ["2027-04-04", "2027-04-10", "2027-04-18", "2027-04-24"],
+]) add("Coastal Collector's Market", "ukr", days.map(d => [d, "10:00", "15:00"]), "Free", [T, S], "organizer", COASTAL, "Also comics and toys.");
 for (const d of ["2027-01-31", "2027-07-18", "2027-11-14"])
-  add("Coastal Collector's Market", "winspear", [[d, "10:00", "16:00"]], "", [], "directory", `https://sportscardsnearme.ca/shows/coastal-collector-s-market-collectribles-show-sidney-${d}/`);
+  add("Coastal Collector's Market", "winspear", [[d, "10:00", "16:00"]], "Free", [T, S], "organizer", COASTAL, "Also comics and toys.");
