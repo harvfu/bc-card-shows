@@ -3,10 +3,11 @@
 <title>BC Card Shows</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Upcoming sports card, Pokémon and TCG shows in British Columbia, with dates, hours, venues and admission. Rechecked about once a week.">
-<meta property="og:title" content="BC Card Shows"><meta property="og:description" content="Upcoming sports card, Pokémon and TCG shows in British Columbia, with dates, hours, venues and admission. Rechecked about once a week."><meta property="og:type" content="website"><meta property="og:url" content="https://harvfu.github.io/bc-card-shows/">
+<meta property="og:title" content="BC Card Shows"><meta property="og:description" content="Upcoming sports card, Pokémon and TCG shows in British Columbia, with dates, hours, venues and admission. Rechecked about once a week."><meta property="og:type" content="website"><meta property="og:url" content="https://harvfu.github.io/bc-card-shows/"><meta property="og:site_name" content="BC Card Shows">
+<meta property="og:image" content="https://harvfu.github.io/bc-card-shows/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BC Card Shows: sports, Pokémon and TCG shows across British Columbia"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://harvfu.github.io/bc-card-shows/">
 <meta name="theme-color" content="#cfe5ff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cfe5ff'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='%23ff9fb6'/%3E%3Crect x='11.5' y='8' width='9' height='10' rx='1.5' fill='%23fff3bf'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="site.webmanifest"><meta name="apple-mobile-web-app-title" content="Card Shows">
 <script>try{const t=localStorage.getItem('bc-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
@@ -175,6 +176,10 @@ $('list').onclick=async e=>{const b=e.target.closest('button'),find=k=>all.find(
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:s.name,text:`${s.name}, ${day(s.left[0][0])}, ${s.v[2]}`,url})}catch{}return}
     try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch{history.replaceState(null,'',url);b.textContent='Link is in the address bar'}setTimeout(()=>b.textContent='Share',2500);return}
   const i=b?.dataset.save;if(!i)return;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem('bc-saved',JSON.stringify(saved))}catch{}draw();[...document.querySelectorAll('[data-save]')].find(b=>b.dataset.save===i)?.focus()};
+// Event details for search engines. Shows known only from a directory, or with a doubtful date, are left out.
+const when=(d,t)=>t?`${d}T${t}:00`:d,ld=document.createElement('script');ld.type='application/ld+json';
+ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':all.filter(s=>s.src!=='directory'&&!/typo/i.test(s.note)).map(s=>{const a=s.left[0],z=s.left.at(-1),timed=s.left.every(d=>d[1]&&d[2]);return{'@type':'Event',name:s.name,startDate:when(a[0],timed&&a[1]),endDate:when(z[0],timed&&z[2]),eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:s.v[0],address:{'@type':'PostalAddress',streetAddress:s.v[1],addressLocality:s.v[2],addressRegion:'BC',addressCountry:'CA'}},url:location.origin+location.pathname+'#'+s.slug,sameAs:s.url,...(s.price==='Free'?{isAccessibleForFree:true}:{})}})});
+document.head.append(ld);
 // A link such as #burnaby-card-show-2027-01-24 opens that show.
 const open=()=>{let k;try{k=decodeURIComponent(location.hash.slice(1))}catch{}if(!k)return;reset();const el=all.some(s=>s.slug===k)&&$(k);
   if(!el){warn('The show in that link is over, or its date has changed. Here’s everything coming up.');return}
