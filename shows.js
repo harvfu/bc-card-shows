@@ -48,9 +48,9 @@ for (const d of ["2027-01-17", "2027-03-14"])
 for (const d of ["2027-01-24", "2027-02-21"])
   add("Burnaby Card Show", "bonsor", [[d, "10:00", "16:00"]], "Paid; December was $15 plus fees, $20 at the door", [T, S], "organizer", "https://bossashows.com/bossa-productions-burnaby-card-show/", "Second floor. Free parking.");
 add("Mega Miraj", "aria", [["2027-02-06", "11:00", "18:00"], ["2027-02-07", "11:00", "18:00"]], "Free", [T, S], "organizer", "https://metamiraj.com/megamiraj/", "Paid VIP tickets get in at 10 am. Closing time comes from a directory.");
-add("PokeKon-Fest", "exec", [["2027-02-20", "10:00", "17:00"]], "Tickets from $13.33", [T], "organizer", "https://www.eventbrite.com/e/pokekon-fest-all-pokemon-show-vancouver-british-columbia-tickets-1999370936292", "All Pokémon.");
-add("The Vault Card Show", "flea", [["2027-02-21"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/");
-add("The Vault Card Show", "round", [["2027-03-21"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/");
+add("PokeKon-Fest", "exec", [["2027-02-20", "10:00", "17:00"]], "$20", [T], "organizer", "https://www.eventbrite.com/e/pokekon-fest-all-pokemon-show-vancouver-british-columbia-tickets-1999370936292", "All Pokémon. One child 11 and under free with each adult ticket; extra children $10.");
+add("The Vault Card Show", "flea", [["2027-02-21", "11:00", "17:00"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/", "VIP entry at 10:30 am. Ticket prices not announced yet.");
+add("The Vault Card Show", "round", [["2027-03-21", "11:00", "17:00"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/", "VIP entry at 10:30 am. Ticket prices not announced yet.");
 add("Okanagan Collectors Fest", "capri", [["2027-02-20", "09:00", "16:00"], ["2027-02-21", "09:00", "16:00"]], "Free", [T, S], "organizer", "https://www.vaultedgems.com/show");
 add("HobbyCon", "nest", [["2027-02-26"], ["2027-02-27"], ["2027-02-28"]], "", [T], "vendor", "https://gen2cards.com/pages/card-shows", "Listed by two BC shops with tables there. Hours and tickets not found yet.");
 add("Collecttopia", "canada", [["2027-06-25", "14:00", "20:00"], ["2027-06-26", "10:00", "20:00"], ["2027-06-27", "10:00", "20:00"]], "Paid; see the ticket page", [T], "organizer", "https://www.collecttopia.ca/ticketing", "Over 500 vendor tables, panels and creator meet and greets. Kids 6 and under free with an adult.");
