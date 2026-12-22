@@ -1,61 +1,95 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BC card shows</title>
-<meta name="claude:search" content="A finder for trading card shows in British Columbia. It lists upcoming sports card, Pokémon and TCG shows with dates, hours, venues and admission, beside a month calendar on a bright yellow header. People filter by city, card type or free entry, tap a day, save shows and add them to a calendar. Also called a card show calendar or event directory.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Upcoming sports card, Pokémon and TCG shows in British Columbia, with dates, hours, venues and admission. Rechecked about once a week.">
 <meta property="og:title" content="BC card shows"><meta property="og:description" content="Upcoming sports card, Pokémon and TCG shows in British Columbia, with dates, hours, venues and admission. Rechecked about once a week."><meta property="og:type" content="website"><meta property="og:url" content="https://harvfu.github.io/bc-card-shows/">
 <link rel="canonical" href="https://harvfu.github.io/bc-card-shows/">
-<meta name="theme-color" content="#ffcd1c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcd1c'/%3E%3Crect x='9' y='5' width='14' height='22' rx='2.5' fill='%23c8201f'/%3E%3Crect x='12' y='8' width='8' height='9' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#cfe5ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cfe5ff'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='%23ff9fb6'/%3E%3Crect x='11.5' y='8' width='9' height='10' rx='1.5' fill='%23fff3bf'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem('bc-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17140c);--ink:light-dark(#1b1710,#f7f0dc);--soft:light-dark(#625a49,#b8ad93);--line:light-dark(#e2dccd,#3a3424);--top:light-dark(#ffcd1c,#4a3800);--card:light-dark(#fff,#241f12);--red:light-dark(#c8201f,#ff7a68);--on:light-dark(#fff,#1b1710)}
+:root{color-scheme:light dark;
+--sky:light-dark(#cfe5ff,#232b4a);--bg:light-dark(#fffafc,#171826);--card:light-dark(#fff,#222438);
+--ink:light-dark(#2b2a45,#f3f0fb);--soft:light-dark(#5f5d7c,#b5b3cf);--line:light-dark(#e9e2ee,#373a55);
+--main:light-dark(#a9d0ff,#8fbcf5);--island:light-dark(#aee6cf,#8ed6b8);--interior:light-dark(#ffcfa3,#f5b987);--north:light-dark(#dccbff,#c3adf5);
+--pink:light-dark(#ffd3de,#5b3349);--butter:light-dark(#fff0b3,#3d3566);--dot:#2b2a45;--shade:light-dark(#b9d3f2,#10111c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(38px,6vw,52px)}h2{font-size:32px;margin:36px 0 4px}h3{font-size:25px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,.big{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:28px}h3{font-size:22px}
 p{margin:0}a{color:inherit}
-header{background:var(--top)}
-.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;align-items:center}
-.next{margin-top:20px}.next b{display:block;font:800 30px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
-#cal{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 6px 0 light-dark(#d9a800,#2c2100)}
-.nav{display:flex;align-items:center;justify-content:space-between}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.grid span{color:var(--soft);font-size:14px;display:grid;place-items:center;min-height:28px}.grid .d{min-height:44px;font-size:16px}
-button,select,input{font:inherit;font-size:16px;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:0 14px}
-button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.grid button{padding:0;border:0;background:var(--red);color:var(--on);font-weight:600}
-[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
-.tools{display:flex;flex-wrap:wrap;gap:8px}.tools input{flex:1 1 200px}
-#count{margin-top:16px;color:var(--soft)}
-.show{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px 20px;padding:20px 0;border-top:1px solid var(--line)}
-.date{text-align:center;line-height:1.15;color:var(--red);font-weight:600}.date b{display:block;font:800 42px/1 "Barlow Condensed","Arial Narrow",sans-serif}
-.show>button{align-self:start}.when{font-weight:600;font-size:18px}.meta{color:var(--soft);font-size:15px}
-.act{display:flex;flex-wrap:wrap;gap:0 18px}.act a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px}
-footer{border-top:1px solid var(--line)}footer p{max-width:68ch;margin-top:10px}
-@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.show{grid-template-columns:54px minmax(0,1fr);column-gap:14px}.show>button{grid-column:2;justify-self:start}.tools select{flex:1 1 140px}}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{background:var(--sky);padding:20px 0 150px}
+.bar{display:flex;justify-content:flex-end}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:center}
+.top p{font-size:19px;max-width:32ch;margin-top:12px}
+.fan{width:100%;display:block}
+.lift{margin-top:-122px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+.panel{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 8px 0 var(--shade)}
+#next{background:var(--butter);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:28px}
+#next .big{font-size:clamp(30px,4vw,40px)}#next b{font-weight:600;font-size:18px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.nav button{width:44px;padding:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.grid span{display:grid;place-items:center;color:var(--soft);font-size:14px;min-height:26px}.grid .d{min-height:44px;font-size:16px}
+.grid button{padding:0;border:0;color:var(--dot);border-radius:12px}
+.grid button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.grid .now{box-shadow:inset 0 0 0 1.5px var(--soft);border-radius:12px}
+.tools{margin-top:44px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row input{flex:1 1 220px}.row select{flex:0 1 190px}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.area{display:inline-flex;align-items:center;gap:9px}.area i{width:16px;height:16px;border-radius:5px;background:var(--c)}
+#count{color:var(--soft);margin-top:16px}
+.month{margin-top:36px}.month h2{margin-bottom:14px}
+.shows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.show{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 16px;align-content:start}
+.date{background:var(--c);color:var(--dot);border-radius:16px;text-align:center;padding:10px 0;line-height:1.2;font-weight:600;align-self:start}.date .big{display:block;font-size:34px}
+.show h3{margin-bottom:4px}.when{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.tags span{background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:2px 9px;font-size:14px}.tags .fr{background:var(--butter);border-color:transparent}.tags .ck{background:var(--pink);border-color:transparent}
+.note{color:var(--soft);font-size:15px;margin-top:6px}
+.act{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;border-top:1.5px solid var(--line);margin-top:10px;padding-top:8px}
+.act a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.act button{margin-left:auto}.act button[aria-pressed=true]{background:var(--pink);border-color:transparent}
+.show{grid-template-rows:1fr auto}
+.show:last-child:nth-child(odd){grid-column:1/-1}
+#next .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#next .go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}#next .go a+a{background:var(--card);color:var(--ink)}
+.none{background:var(--pink);border-radius:22px;padding:24px;margin-top:24px}
+footer{background:var(--pink);margin-top:64px;padding:40px 0}.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}.foot h2{grid-column:1/-1}
+@media(max-width:820px){.shows,.lift{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){header{padding-top:14px}.top{grid-template-columns:minmax(0,1fr);gap:8px}.fan{max-width:300px;margin:auto}.panel{padding:16px}#next{padding:22px}.row select{flex:1 1 140px}.show{grid-template-columns:64px minmax(0,1fr);gap:4px 14px}}
+@media(prefers-reduced-motion:no-preference){.show{transition:transform .15s}.show:hover{transform:translateY(-3px)}}
 </style></head><body>
-<header class="band"><div class="in hero">
-  <div><h1>BC card shows</h1><p>Sports, Pokémon and TCG shows across the Lower Mainland, Vancouver Island and the Okanagan.</p><div class="next" id="next"></div></div>
-  <div id="cal"></div>
+<header><div class="in">
+  <div class="bar"><button id="theme">Dark mode</button></div>
+  <div class="top"><div><h1>BC card shows</h1><p>Sports, Pokémon and TCG shows across the Lower Mainland, Vancouver Island and the Okanagan.</p></div>
+  <svg class="fan" viewBox="-16 0 432 250" role="img" aria-label="Three trading cards: a hockey stick and puck, mountains over the sea, and a star">
+    <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3de"/><stop offset="1" stop-color="#fff0b3"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c9ff"/><stop offset=".5" stop-color="#ffd3de"/><stop offset="1" stop-color="#ffe3a8"/></linearGradient><clipPath id="w"><rect x="-52" y="-78" width="104" height="112" rx="8"/></clipPath></defs>
+    <g transform="translate(80 144) rotate(-15)"><rect x="-58" y="-86" width="128" height="180" rx="14" fill="#2b2a45" opacity=".14"/><rect x="-64" y="-92" width="128" height="180" rx="14" fill="#fff"/><g clip-path="url(#w)"><rect x="-52" y="-78" width="104" height="112" fill="#aee6cf"/><path d="M-52 8H52V34H-52z" fill="#f4fffb"/><path d="M34-70 0 6q-4 9-14 9h-26" fill="none" stroke="#e58a5b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 15h-26" stroke="#2b2a45" stroke-width="10" stroke-linecap="round"/><ellipse cx="22" cy="20" rx="15" ry="6" fill="#2b2a45"/><ellipse cx="22" cy="16" rx="15" ry="6" fill="#55537a"/></g><rect x="-52" y="46" width="70" height="11" rx="5.500" fill="#7cc9ab"/><rect x="-52" y="64" width="44" height="9" rx="4.500" fill="#d9f3e8"/></g>
+    <g transform="translate(320 144) rotate(15)"><rect x="-58" y="-86" width="128" height="180" rx="14" fill="#2b2a45" opacity=".14"/><rect x="-64" y="-92" width="128" height="180" rx="14" fill="#fff"/><g clip-path="url(#w)"><rect x="-52" y="-78" width="104" height="112" fill="url(#f)"/><path d="M0-62 11-34 41-32 18-12 25 18 0 2-25 18-18-12-41-32-11-34z" fill="#ffd45e" stroke="#ffd45e" stroke-width="8" stroke-linejoin="round"/><path d="M0-62 11-34 41-32 18-12 25 18 0 2z" fill="#f7b93e"/><circle cx="-9" cy="-19" r="4" fill="#2b2a45"/><circle cx="9" cy="-19" r="4" fill="#2b2a45"/><path d="M-7-9q7 7 14 0" fill="none" stroke="#2b2a45" stroke-width="3" stroke-linecap="round"/></g><rect x="-52" y="46" width="62" height="11" rx="5.500" fill="#f0a9bd"/><rect x="-52" y="64" width="50" height="9" rx="4.500" fill="#ffe3ea"/></g>
+    <g transform="translate(200 124)"><rect x="-58" y="-86" width="128" height="180" rx="14" fill="#2b2a45" opacity=".18"/><rect x="-64" y="-92" width="128" height="180" rx="14" fill="#fff"/><g clip-path="url(#w)"><rect x="-52" y="-78" width="104" height="112" fill="url(#s)"/><circle cx="22" cy="-46" r="14" fill="#ff9fb6"/><path d="M-60 12-22-40 4-6 20-26 60 14z" fill="#b9c9f2"/><path d="M-22-40 4-6 20-26 60 14H-4z" fill="#98aee6"/><path d="M-22-40-34-23-26-26-20-19-13-28z" fill="#fff"/><path d="M-60 8q14-7 28 0t28 0 28 0 28 0V40H-60z" fill="#8cc6f5"/><path d="M-60 20q14-6 28 0t28 0 28 0 28 0V40H-60z" fill="#6fb2ec"/></g><rect x="-52" y="46" width="78" height="11" rx="5.500" fill="#98aee6"/><rect x="-52" y="64" width="50" height="9" rx="4.500" fill="#dbe4fb"/></g>
+  </svg></div>
 </div></header>
-<main class="band"><div class="in">
-  <div class="tools">
+<main class="in">
+  <div class="lift"><section class="panel" id="next" aria-label="Next show"></section><section class="panel" id="cal" aria-label="Calendar"></section></div>
+  <div class="tools"><div class="row" id="areas" role="group" aria-label="Area"></div><div class="row">
     <input id="q" type="search" placeholder="Search show or venue" aria-label="Search show or venue">
     <select id="city" aria-label="City"></select>
     <select id="type" aria-label="Card type"><option value="">All card types</option><option>Pokémon &amp; TCG</option><option>Sports</option></select>
     <button id="free" aria-pressed="false">Free entry</button>
     <button id="saved" aria-pressed="false">Saved</button>
     <button id="clear">Clear filters</button>
-  </div>
+  </div></div>
   <p id="count" role="status"></p><div id="list"></div><noscript>Turn on JavaScript to see the list of shows.</noscript>
-</div></main>
-<footer class="band"><div class="in"><h3>Before you go</h3>
+</main>
+<footer><div class="in foot"><h2>Before you go</h2>
   <p>Dates were checked on <span id="checked"></span>. The list is rechecked about once a week, but shows can move or cancel in between, so open the show's page before you travel.</p>
-  <p>“Directory listing only” means the details come from a third-party listing and weren't confirmed with the organizer. “From a vendor’s schedule” means a shop with a table there lists the show. No upcoming shows turned up for the Fraser Valley, Kamloops or northern BC.</p>
+  <p>“Directory listing only” means the details come from a third-party listing and weren't confirmed with the organizer. “From a vendor's schedule” means a shop with a table there lists the show.</p>
 </div></footer>
 <script>/* Skip the browser's saved copy so show updates appear right away. */document.write('<script src="shows.js?v='+Date.now()+'"><\/script>')</script>
 <script>{
@@ -66,37 +100,48 @@ const time=t=>{const[h,m]=t.split(':');return(h%12||12)+(m==='00'?'':':'+m)+(h<1
 const hours=d=>d[1]?`${time(d[1])} to ${time(d[2])}`:'Hours not announced';
 const day=s=>fmt(s,{weekday:'short',month:'short',day:'numeric'});
 const live=d=>d[0]>today||d[0]===today&&(!d[2]||d[2]>clock);
-const all=SHOWS.map(s=>({...s,id:s.name+s.venue+s.days[0][0],v:VENUES[s.venue],left:s.days.filter(live)})).filter(s=>s.left.length).sort((a,b)=>(a.left[0][0]+(a.left[0][1]||'99')).localeCompare(b.left[0][0]+(b.left[0][1]||'99')));
+// Cities not named here count as Lower Mainland.
+const AREAS={main:['Lower Mainland',[]],island:['Vancouver Island',['Victoria','Sidney','Langford','Duncan','Nanaimo','Parksville','Courtenay','Comox','Campbell River','Port Alberni']],interior:['Interior',['Kelowna','West Kelowna','Vernon','Penticton','Kamloops','Salmon Arm','Cranbrook','Nelson','Williams Lake']],north:['Northern BC',['Prince George','Prince Rupert','Terrace','Fort St. John','Dawson Creek','Quesnel']]};
+const areaOf=c=>Object.keys(AREAS).find(k=>AREAS[k][1].includes(c))||'main';
+const all=SHOWS.map(s=>({...s,id:s.name+s.venue+s.days[0][0],v:VENUES[s.venue],area:areaOf(VENUES[s.venue][2]),left:s.days.filter(live)})).filter(s=>s.left.length).sort((a,b)=>(a.left[0][0]+(a.left[0][1]||'99')).localeCompare(b.left[0][0]+(b.left[0][1]||'99')));
 let saved=[];try{saved=JSON.parse(localStorage.getItem('bc-saved'))||[]}catch{}
-let pick='',month=(all[0]?.left[0][0]||today).slice(0,7);
+let pick='',area='',month=(all[0]?.left[0][0]||today).slice(0,7);
 const last=all.flatMap(s=>s.left.map(d=>d[0])).sort().pop()?.slice(0,7)||month;
 $('city').innerHTML='<option value="">All cities</option>'+[...new Set(all.map(s=>s.v[2]))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
 $('checked').textContent=fmt(CHECKED,{month:'long',day:'numeric',year:'numeric'});
 const on=i=>$(i).getAttribute('aria-pressed')==='true';
-const match=s=>{const q=$('q').value.trim().toLowerCase();return(!q||(s.name+' '+s.v.join(' ')).toLowerCase().includes(q))&&(!$('city').value||s.v[2]===$('city').value)&&(!$('type').value||s.types.includes($('type').value))&&(!on('free')||s.price==='Free')&&(!on('saved')||saved.includes(s.id))};
+const match=s=>{const q=$('q').value.trim().toLowerCase();return(!q||(s.name+' '+s.v.join(' ')).toLowerCase().includes(q))&&(!area||s.area===area)&&(!$('city').value||s.v[2]===$('city').value)&&(!$('type').value||s.types.includes($('type').value))&&(!on('free')||s.price==='Free')&&(!on('saved')||saved.includes(s.id))};
 const gcal=(s,d)=>{const c=d[0].replaceAll('-',''),n=D(d[0]);n.setDate(n.getDate()+1);const e=n.toLocaleDateString('sv-SE').replaceAll('-','');
   const dates=d[1]?`${c}T${d[1].replace(':','')}00/${c}T${d[2].replace(':','')}00`:`${c}/${e}`;
   return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:s.name,dates,ctz:'America/Vancouver',location:s.v.join(', ')+', BC',details:s.url})};
-const row=s=>{const f=s.left[0][0];return`<article class="show"><div class="date">${fmt(f,{weekday:'short'})}<b>${+f.slice(8)}</b>${fmt(f,{month:'short'})}</div>
-<div><h3>${esc(s.name)}</h3>${s.left.map(d=>`<p class="when">${s.left.length>1?day(d[0])+', ':''}${hours(d)}</p>`).join('')}
-<p>${esc(s.v[0])}, ${esc(s.v[1])}, ${esc(s.v[2])}</p>
-<p class="meta">Admission: ${esc(s.price||'not listed')}${s.types.length?' · '+esc(s.types.join(', ')):''}${s.src==='directory'?' · Directory listing only':s.src==='vendor'?' · From a vendor’s schedule':''}</p>
-${s.note?`<p class="meta">${esc(s.note)}</p>`:''}
-<div class="act"><a href="${esc(s.url)}" target="_blank" rel="noopener">Show page</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.v.join(', ')+', BC')}" target="_blank" rel="noopener">Directions</a>${s.left.map(d=>`<a href="${esc(gcal(s,d))}" target="_blank" rel="noopener">Add ${s.left.length>1?fmt(d[0],{month:'short',day:'numeric'}):''} to Google Calendar</a>`).join('')}</div></div>
-<button data-save="${esc(s.id)}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${esc(s.name)}, ${day(f)}">${saved.includes(s.id)?'Saved':'Save'}</button></article>`};
+const row=s=>{const f=s.left[0][0],many=s.left.length>1;return`<article class="show"><div class="date" style="--c:var(--${s.area})">${fmt(f,{weekday:'short'})}<span class="big">${+f.slice(8)}</span>${fmt(f,{month:'short'})}</div>
+<div><h3>${esc(s.name)}</h3>${s.left.map(d=>`<p class="when">${many?day(d[0])+', ':''}${hours(d)}</p>`).join('')}
+<p>${esc(s.v[0])}<br>${esc(s.v[1])}, ${esc(s.v[2])}</p>
+<div class="tags"><span${s.price==='Free'?' class="fr"':''}>${s.price==='Free'?'Free entry':esc(s.price||'Admission not listed')}</span>${s.types.map(t=>`<span>${esc(t)}</span>`).join('')}${s.src==='directory'?'<span class="ck">Directory listing only</span>':s.src==='vendor'?'<span class="ck">From a vendor’s schedule</span>':''}</div>
+${s.note?`<p class="note">${esc(s.note)}</p>`:''}</div>
+<div class="act"><a href="${esc(s.url)}" target="_blank" rel="noopener">Show page</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.v.join(', ')+', BC')}" target="_blank" rel="noopener">Directions</a>${s.left.map(d=>`<a href="${esc(gcal(s,d))}" target="_blank" rel="noopener" aria-label="Add ${esc(s.name)}, ${day(d[0])}, to Google Calendar">Add ${many?fmt(d[0],{month:'short',day:'numeric'}):'to calendar'}</a>`).join('')}
+<button data-save="${esc(s.id)}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${esc(s.name)}, ${day(f)}">${saved.includes(s.id)?'Saved':'Save'}</button></div></article>`};
 const step=n=>{const d=D(month+'-01');d.setMonth(d.getMonth()+n);return d.toLocaleDateString('sv-SE').slice(0,7)};
+const fill=a=>a.length<2?`var(--${a[0]})`:`linear-gradient(120deg,${a.map((k,i)=>`var(--${k}) ${i*100/a.length}% ${(i+1)*100/a.length}%`).join(',')})`;
 const draw=()=>{
   const hit=all.filter(match),list=hit.filter(s=>!pick||s.left.some(d=>d[0]===pick));
-  const n={};hit.forEach(s=>s.left.forEach(d=>n[d[0]]=(n[d[0]]||0)+1));
+  const n={};hit.forEach(s=>s.left.forEach(d=>(n[d[0]]??=[]).push(s.area)));
   const first=D(month+'-01').getDay(),len=new Date(+month.slice(0,4),+month.slice(5),0).getDate();
-  $('cal').innerHTML=`<div class="nav"><button data-m="-1" aria-label="Previous month" ${month<=today.slice(0,7)?'disabled':''}>‹</button><h3>${fmt(month+'-01',{month:'long',year:'numeric'})}</h3><button data-m="1" aria-label="Next month" ${month>=last?'disabled':''}>›</button></div><div class="grid">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>`<span>${x}</span>`).join('')}${'<span class="d"></span>'.repeat(first)}${Array.from({length:len},(_,i)=>{const d=month+'-'+String(i+1).padStart(2,'0');return n[d]?`<button data-d="${d}" aria-pressed="${pick===d}" aria-label="${day(d)}, ${n[d]} show${n[d]>1?'s':''}">${i+1}</button>`:`<span class="d">${i+1}</span>`}).join('')}</div>`;
+  $('areas').innerHTML=Object.keys(AREAS).filter(k=>all.some(s=>s.area===k)).map(k=>`<button class="area" data-a="${k}" aria-pressed="${area===k}" style="--c:var(--${k})"><i></i>${AREAS[k][0]}</button>`).join('');
+  $('cal').innerHTML=`<div class="nav"><button data-m="-1" aria-label="Previous month" ${month<=today.slice(0,7)?'disabled':''}>‹</button><h2>${fmt(month+'-01',{month:'long',year:'numeric'})}</h2><button data-m="1" aria-label="Next month" ${month>=last?'disabled':''}>›</button></div><div class="grid">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>`<span>${x}</span>`).join('')}${'<span class="d"></span>'.repeat(first)}${Array.from({length:len},(_,i)=>{const d=month+'-'+String(i+1).padStart(2,'0');return n[d]?`<button data-d="${d}" style="background:${fill([...new Set(n[d])])}" aria-pressed="${pick===d}" aria-label="${day(d)}, ${n[d].length} show${n[d].length>1?'s':''}">${i+1}</button>`:`<span class="d${d===today?' now':''}">${i+1}</span>`}).join('')}</div>`;
   $('count').textContent=`${list.length} upcoming show${list.length===1?'':'s'}${pick?' on '+day(pick):''}`+($('type').value?'. Shows that don’t list their card types are hidden.':'');
-  let m='';$('list').innerHTML=list.map(s=>{const k=fmt(s.left[0][0],{month:'long',year:'numeric'}),h=k===m?'':`<h2>${m=k}</h2>`;return h+row(s)}).join('')||'<p>No shows match. Try clearing the filters.</p>';
+  const g={};list.forEach(s=>(g[fmt(s.left[0][0],{month:'long',year:'numeric'})]??=[]).push(s));
+  $('list').innerHTML=Object.entries(g).map(([k,a])=>`<section class="month"><h2>${k}</h2><div class="shows">${a.map(row).join('')}</div></section>`).join('')||'<p class="none">No shows match. Try clearing the filters.</p>';
 };
-const s0=all[0];$('next').innerHTML=s0?`Next up<b>${esc(s0.name)}</b>${s0.left.map(d=>`${day(d[0])}, ${hours(d)}`).join('<br>')}<br>${esc(s0.v[0])}, ${esc(s0.v[2])}`:'No upcoming shows on the list.';
+const maps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.v.join(', ')+', BC');
+const s0=all[0],away=s0?Math.round((D(s0.left[0][0])-D(today))/864e5):0;$('next').innerHTML=s0?`<span>Next up, ${away<1?'today':away<2?'tomorrow':`in ${away} days`}</span><span class="big">${esc(s0.name)}</span>${s0.left.map(d=>`<b>${day(d[0])}, ${hours(d)}</b>`).join('')}<span>${esc(s0.v[0])}, ${esc(s0.v[2])}</span><div class="go"><a href="${esc(s0.url)}" target="_blank" rel="noopener">Show page</a><a href="${maps(s0)}" target="_blank" rel="noopener">Directions</a></div>`:'No upcoming shows on the list.';
+const mq=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const label=()=>{$('theme').textContent=dark()?'Light mode':'Dark mode';document.querySelector('meta[name=theme-color]').content=dark()?'#232b4a':'#cfe5ff'};
+$('theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('bc-theme',root.dataset.theme)}catch{}label()};mq.addEventListener('change',label);label();
 for(const i of['q','city','type'])$(i).addEventListener('input',()=>{pick='';draw()});
 for(const i of['free','saved'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',!on(i));pick='';draw()};
-$('clear').onclick=()=>{for(const i of['q','city','type'])$(i).value='';for(const i of['free','saved'])$(i).setAttribute('aria-pressed',false);pick='';draw()};
+$('areas').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;area=area===a?'':a;$('city').value='';pick='';draw();$('areas').querySelector(`[data-a="${a}"]`).focus()};
+$('clear').onclick=()=>{for(const i of['q','city','type'])$(i).value='';for(const i of['free','saved'])$(i).setAttribute('aria-pressed',false);area=pick='';draw()};
 $('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.d?`[data-d="${b.dataset.d}"]`:`[data-m="${b.dataset.m}"]`;if(b.dataset.m)month=step(+b.dataset.m);else pick=pick===b.dataset.d?'':b.dataset.d;draw();$('cal').querySelector(k)?.focus()};
 $('list').onclick=e=>{const i=e.target.dataset.save;if(!i)return;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem('bc-saved',JSON.stringify(saved))}catch{}draw();[...document.querySelectorAll('[data-save]')].find(b=>b.dataset.save===i)?.focus()};
 draw();
