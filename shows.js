@@ -2,7 +2,7 @@
 // days: [date, opens, closes] in 24h BC time; leave the times out if they aren't announced.
 // src: "organizer" = seen on the organizer's own page/poster/ticket page, "directory" = third-party listing only,
 //      "vendor" = on the schedule of a shop that has a table there, not yet seen from the organizer.
-// Site owner's rule: don't list Monday dates.
+// Site owner's rule: don't list Mondays unless the date is a BC stat holiday.
 const CHECKED = "2026-12-21";
 const VENUES = {
   casino:   ["Grand Villa Casino Conference Centre", "4331 Dominion St", "Burnaby"],
