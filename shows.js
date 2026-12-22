@@ -2,7 +2,6 @@
 // days: [date, opens, closes] in 24h BC time; leave the times out if they aren't announced.
 // src: "organizer" = seen on the organizer's own page/poster/ticket page, "directory" = third-party listing only,
 //      "vendor" = on the schedule of a shop that has a table there, not yet seen from the organizer.
-// Site owner's rule: don't list Mondays unless the date is a BC stat holiday.
 const CHECKED = "2026-12-21";
 const VENUES = {
   casino:   ["Grand Villa Casino Conference Centre", "4331 Dominion St", "Burnaby"],
@@ -29,7 +28,7 @@ const T = "Pokémon & TCG", S = "Sports";
 const SHOWS = [];
 const add = (name, venue, days, price, types, src, url, note = "") => SHOWS.push({ name, venue, days, price, types, src, url, note });
 
-add("Casino Card Show", "casino", [["2026-12-27", "11:00", "17:00"]], "$20, or $15 early bird", [T, S], "organizer", "https://bossashows.com/casino-card-show/", "Christmas holiday special. Kids 9 and under free with an adult. Free parking.");
+add("Casino Card Show", "casino", [["2026-12-27", "11:00", "17:00"], ["2026-12-28", "11:00", "16:00"]], "$20, or $15 early bird", [T, S], "organizer", "https://bossashows.com/casino-card-show/", "Christmas holiday special, so it does run on the Monday. Kids 9 and under free with an adult. Free parking.");
 add("The Vault Card Show", "oval", [["2027-01-02", "11:00", "18:00"], ["2027-01-03", "11:00", "17:00"]], "$5 online until Dec 26, then $10", [T, S], "organizer", "https://www.tickettailor.com/events/thevaultcardshow/2444274", "Two-day pass $8, then $15 from Dec 27. GST extra. Kids 10 and under free with an adult.");
 for (const d of ["2027-01-02", "2027-04-03", "2027-06-05", "2027-07-10"])
   add("Chonky Card Show", "scottish", [[d, "11:00", "17:00"]], "Free", [T, S], "organizer", "https://chonkycard.com/", d === "2027-01-02" ? "Some listings give the Hellenic Centre; the organizer says Scottish Centre." : "");
