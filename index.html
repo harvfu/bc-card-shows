@@ -57,7 +57,7 @@ footer{border-top:1px solid var(--line)}footer p{max-width:68ch;margin-top:10px}
   <p>Dates were checked on <span id="checked"></span>. The list is rechecked about once a week, but shows can move or cancel in between, so open the show's page before you travel.</p>
   <p>“Directory listing only” means the details come from a third-party listing and weren't confirmed with the organizer. “From a vendor’s schedule” means a shop with a table there lists the show. No upcoming shows turned up for the Fraser Valley, Kamloops or northern BC.</p>
 </div></footer>
-<script src="shows.js"></script>
+<script>/* Skip the browser's saved copy so show updates appear right away. */document.write('<script src="shows.js?v='+Date.now()+'"><\/script>')</script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const D=s=>new Date(s+'T12:00:00'),fmt=(s,o)=>D(s).toLocaleDateString('en-CA',o);
