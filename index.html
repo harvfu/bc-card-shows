@@ -17,7 +17,7 @@
 --main:light-dark(#a9d0ff,#8fbcf5);--island:light-dark(#aee6cf,#8ed6b8);--interior:light-dark(#ffcfa3,#f5b987);--north:light-dark(#dccbff,#c3adf5);
 --pink:light-dark(#ffd3de,#5b3349);--butter:light-dark(#fff0b3,#3d3566);--dot:#2b2a45;--shade:light-dark(#b9d3f2,#10111c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 .in{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
 h1,h2,h3,.big{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
@@ -43,6 +43,7 @@ header{background:var(--sky);padding:44px 0 160px}
 .row{display:flex;flex-wrap:wrap;gap:10px}.row input{flex:1 1 220px}.row select{flex:0 1 190px}
 .row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .area{display:inline-flex;align-items:center;gap:9px}.area i{width:16px;height:16px;border-radius:5px;background:var(--c)}
+#areas{display:contents}
 #count{color:var(--soft);margin-top:16px}
 .month{margin-top:36px}.month h2{margin-bottom:14px}
 .shows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -53,10 +54,15 @@ header{background:var(--sky);padding:44px 0 160px}
 .note{color:var(--soft);font-size:15px;margin-top:6px}
 .act{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;border-top:1.5px solid var(--line);margin-top:10px;padding-top:8px}
 .act a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-thickness:1.5px;text-underline-offset:4px}
-.act button{margin-left:auto}.act button[aria-pressed=true]{background:var(--pink);border-color:transparent}
+.act button[aria-pressed=true]{background:var(--pink);border-color:transparent}
 .show{grid-template-rows:1fr auto}
 .show:last-child:nth-child(odd){grid-column:1/-1}
 #next .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#next .go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}#next .go a+a{background:var(--card);color:var(--ink)}
+.alert{background:var(--pink);border-radius:18px;padding:16px 20px;margin-top:28px;font-weight:500}
+.show{scroll-margin:20px}.show.hit{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.act details{flex:none}.act details[open]{order:9;flex:1 1 100%}.act summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;list-style:none}.act summary::-webkit-details-marker{display:none}
+.act details div{display:flex;flex-wrap:wrap;gap:8px}.act details a,.act details button{margin:0;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;text-decoration:none;font-size:15px;background:var(--bg)}
+.act .end{margin-left:auto;display:flex;gap:8px}.act .end button{margin:0;padding:0 13px}
 .none{background:var(--pink);border-radius:22px;padding:24px;margin-top:24px}
 footer{background:var(--pink);margin-top:64px;padding:40px 0}.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}.foot h2{grid-column:1/-1}
 @media(max-width:820px){.shows,.lift{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}}
@@ -68,7 +74,8 @@ footer{background:var(--pink);margin-top:64px;padding:40px 0}.foot{display:grid;
 </div></header>
 <main class="in">
   <div class="lift"><section class="panel" id="next" aria-label="Next show"></section><section class="panel" id="cal" aria-label="Calendar"></section></div>
-  <div class="tools"><div class="row" id="areas" role="group" aria-label="Area"></div><div class="row">
+  <p class="alert" id="alert" role="alert" hidden></p>
+  <div class="tools"><div class="row"><button id="weekend" aria-pressed="false">This weekend</button><div class="row" id="areas" role="group" aria-label="Area"></div></div><div class="row">
     <input id="q" type="search" placeholder="Search show or venue" aria-label="Search show or venue">
     <select id="city" aria-label="City"></select>
     <select id="type" aria-label="Card type"><option value="">All card types</option><option>Pokémon &amp; TCG</option><option>Sports</option></select>
@@ -82,9 +89,17 @@ footer{background:var(--pink);margin-top:64px;padding:40px 0}.foot{display:grid;
   <p>Dates were checked on <span id="checked"></span>. The list is rechecked about once a week, but shows can move or cancel in between, so open the show's page before you travel.</p>
   <p>“Directory listing only” means the details come from a third-party listing and weren't confirmed with the organizer. “From a vendor's schedule” means a shop with a table there lists the show.</p>
 </div></footer>
+<script>addEventListener('error',e=>{if(/shows\.js/.test(e.filename||e.target?.src||''))window.listBroken=true},true)</script>
 <script>/* Skip the browser's saved copy so show updates appear right away. */document.write('<script src="shows.js?v='+Date.now()+'"><\/script>')</script>
-<script>{
+<script>app:{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const mq=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const label=()=>{$('theme').textContent=dark()?'Light mode':'Dark mode';document.querySelector('meta[name=theme-color]').content=dark()?'#232b4a':'#cfe5ff'};
+$('theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('bc-theme',root.dataset.theme)}catch{}label()};mq.addEventListener('change',label);label();
+const warn=t=>{$('alert').textContent=t;$('alert').hidden=false};
+if(typeof SHOWS==='undefined'||typeof VENUES==='undefined'||!SHOWS.length){
+  document.querySelector('.lift').hidden=document.querySelector('.tools').hidden=$('checked').parentNode.hidden=true;
+  document.querySelector('main').style.paddingTop='1px';warn('The show list couldn’t load. Refresh the page, or try again in a few minutes.');break app}
 const D=s=>new Date(s+'T12:00:00'),fmt=(s,o)=>D(s).toLocaleDateString('en-CA',o);
 const now=new Date().toLocaleString('sv-SE',{timeZone:'America/Vancouver'}),today=now.slice(0,10),clock=now.slice(11,16);
 const time=t=>{const[h,m]=t.split(':');return(h%12||12)+(m==='00'?'':':'+m)+(h<12?' am':' pm')};
@@ -94,24 +109,32 @@ const live=d=>d[0]>today||d[0]===today&&(!d[2]||d[2]>clock);
 // Cities not named here count as Lower Mainland.
 const AREAS={main:['Lower Mainland',[]],island:['Vancouver Island',['Victoria','Sidney','Langford','Duncan','Nanaimo','Parksville','Courtenay','Comox','Campbell River','Port Alberni']],interior:['Interior',['Kelowna','West Kelowna','Vernon','Penticton','Kamloops','Salmon Arm','Cranbrook','Nelson','Williams Lake']],north:['Northern BC',['Prince George','Prince Rupert','Terrace','Fort St. John','Dawson Creek','Quesnel']]};
 const areaOf=c=>Object.keys(AREAS).find(k=>AREAS[k][1].includes(c))||'main';
-const all=SHOWS.map(s=>({...s,id:s.name+s.venue+s.days[0][0],v:VENUES[s.venue],area:areaOf(VENUES[s.venue][2]),left:s.days.filter(live)})).filter(s=>s.left.length).sort((a,b)=>(a.left[0][0]+(a.left[0][1]||'99')).localeCompare(b.left[0][0]+(b.left[0][1]||'99')));
+const all=SHOWS.filter(s=>VENUES[s.venue]&&s.days?.length).map(s=>({...s,id:s.name+s.venue+s.days[0][0],slug:s.name.normalize('NFD').toLowerCase().replace(/[^a-z0-9 -]/g,'').trim().replace(/[ -]+/g,'-')+'-'+s.days[0][0],v:VENUES[s.venue],area:areaOf(VENUES[s.venue][2]),left:s.days.filter(live)})).filter(s=>s.left.length).sort((a,b)=>(a.left[0][0]+(a.left[0][1]||'99')).localeCompare(b.left[0][0]+(b.left[0][1]||'99')));
 let saved=[];try{saved=JSON.parse(localStorage.getItem('bc-saved'))||[]}catch{}
 let pick='',area='',month=(all[0]?.left[0][0]||today).slice(0,7);
 const last=all.flatMap(s=>s.left.map(d=>d[0])).sort().pop()?.slice(0,7)||month;
 $('city').innerHTML='<option value="">All cities</option>'+[...new Set(all.map(s=>s.v[2]))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
-$('checked').textContent=fmt(CHECKED,{month:'long',day:'numeric',year:'numeric'});
+const checked=fmt(CHECKED,{month:'long',day:'numeric',year:'numeric'});$('checked').textContent=checked;
+if(window.listBroken||SHOWS.some(s=>!VENUES[s.venue]||!s.days?.length))warn('Part of the show list couldn’t load, so some shows may be missing.');
+else if((D(today)-D(CHECKED))/864e5>14)warn(`This list was last checked on ${checked}, so it may be out of date. Confirm with the show before you go.`);
+const iso=d=>d.toLocaleDateString('sv-SE'),plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const wd=D(today).getDay(),fri=plus(today,wd===0?-2:5-wd),sun=plus(fri,2),wknd=d=>d>=fri&&d<=sun;
 const on=i=>$(i).getAttribute('aria-pressed')==='true';
-const match=s=>{const q=$('q').value.trim().toLowerCase();return(!q||(s.name+' '+s.v.join(' ')).toLowerCase().includes(q))&&(!area||s.area===area)&&(!$('city').value||s.v[2]===$('city').value)&&(!$('type').value||s.types.includes($('type').value))&&(!on('free')||s.price==='Free')&&(!on('saved')||saved.includes(s.id))};
+const match=s=>{const q=$('q').value.trim().toLowerCase();return(!q||(s.name+' '+s.v.join(' ')).toLowerCase().includes(q))&&(!area||s.area===area)&&(!$('city').value||s.v[2]===$('city').value)&&(!$('type').value||s.types.includes($('type').value))&&(!on('weekend')||s.left.some(d=>wknd(d[0])))&&(!on('free')||s.price==='Free')&&(!on('saved')||saved.includes(s.id))};
 const gcal=(s,d)=>{const c=d[0].replaceAll('-',''),n=D(d[0]);n.setDate(n.getDate()+1);const e=n.toLocaleDateString('sv-SE').replaceAll('-','');
   const dates=d[1]?`${c}T${d[1].replace(':','')}00/${c}T${d[2].replace(':','')}00`:`${c}/${e}`;
   return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:s.name,dates,ctz:'America/Vancouver',location:s.v.join(', ')+', BC',details:s.url})};
-const row=s=>{const f=s.left[0][0],many=s.left.length>1;return`<article class="show"><div class="date" style="--c:var(--${s.area})">${fmt(f,{weekday:'short'})}<span class="big">${+f.slice(8)}</span>${fmt(f,{month:'short'})}</div>
+const row=s=>{const f=s.left[0][0],many=s.left.length>1;return`<article class="show" id="${s.slug}"><div class="date" style="--c:var(--${s.area})">${fmt(f,{weekday:'short'})}<span class="big">${+f.slice(8)}</span>${fmt(f,{month:'short'})}</div>
 <div><h3>${esc(s.name)}</h3>${s.left.map(d=>`<p class="when">${many?day(d[0])+', ':''}${hours(d)}</p>`).join('')}
 <p>${esc(s.v[0])}<br>${esc(s.v[1])}, ${esc(s.v[2])}</p>
 <div class="tags"><span${s.price==='Free'?' class="fr"':''}>${s.price==='Free'?'Free entry':esc(s.price||'Admission not listed')}</span>${s.types.map(t=>`<span>${esc(t)}</span>`).join('')}${s.src==='directory'?'<span class="ck">Directory listing only</span>':s.src==='vendor'?'<span class="ck">From a vendor’s schedule</span>':''}</div>
 ${s.note?`<p class="note">${esc(s.note)}</p>`:''}</div>
-<div class="act"><a href="${esc(s.url)}" target="_blank" rel="noopener">Show page</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.v.join(', ')+', BC')}" target="_blank" rel="noopener">Directions</a>${s.left.map(d=>`<a href="${esc(gcal(s,d))}" target="_blank" rel="noopener" aria-label="Add ${esc(s.name)}, ${day(d[0])}, to Google Calendar">Add ${many?fmt(d[0],{month:'short',day:'numeric'}):'to calendar'}</a>`).join('')}
-<button data-save="${esc(s.id)}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${esc(s.name)}, ${day(f)}">${saved.includes(s.id)?'Saved':'Save'}</button></div></article>`};
+<div class="act"><a href="${esc(s.url)}" target="_blank" rel="noopener">Show page</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.v.join(', ')+', BC')}" target="_blank" rel="noopener">Directions</a><details><summary>Add to calendar</summary><div>${s.left.map(d=>`<a href="${esc(gcal(s,d))}" target="_blank" rel="noopener">Google${many?', '+fmt(d[0],{month:'short',day:'numeric'}):''}</a>`).join('')}<button data-ics="${s.slug}">Apple or Outlook</button></div></details>
+<span class="end"><button data-share="${s.slug}" aria-label="Share ${esc(s.name)}, ${day(f)}">Share</button><button data-save="${esc(s.id)}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${esc(s.name)}, ${day(f)}">${saved.includes(s.id)?'Saved':'Save'}</button></span></div></article>`};
+// Calendar file for Apple Calendar and Outlook. Times are local, as printed on the page.
+const ics=s=>{const t=x=>String(x).replace(/([\\,;])/g,'\\$1'),c=x=>x.replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const l=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BC Card Shows//EN',...s.left.flatMap(d=>['BEGIN:VEVENT',`UID:${s.slug}-${d[0]}@bc-card-shows`,`DTSTAMP:${stamp}`,...(d[1]?[`DTSTART:${c(d[0])}T${d[1].replace(':','')}00`,`DTEND:${c(d[0])}T${d[2].replace(':','')}00`]:[`DTSTART;VALUE=DATE:${c(d[0])}`,`DTEND;VALUE=DATE:${c(plus(d[0],1))}`]),`SUMMARY:${t(s.name)}`,`LOCATION:${t(s.v.join(', ')+', BC')}`,`URL:${s.url}`,'END:VEVENT']),'END:VCALENDAR'];
+  return l.map(x=>x.match(/.{1,60}/gu).join('\r\n ')).join('\r\n')+'\r\n'};
 const step=n=>{const d=D(month+'-01');d.setMonth(d.getMonth()+n);return d.toLocaleDateString('sv-SE').slice(0,7)};
 const fill=a=>a.length<2?`var(--${a[0]})`:`linear-gradient(120deg,${a.map((k,i)=>`var(--${k}) ${i*100/a.length}% ${(i+1)*100/a.length}%`).join(',')})`;
 const draw=()=>{
@@ -120,20 +143,26 @@ const draw=()=>{
   const first=D(month+'-01').getDay(),len=new Date(+month.slice(0,4),+month.slice(5),0).getDate();
   $('areas').innerHTML=Object.keys(AREAS).filter(k=>all.some(s=>s.area===k)).map(k=>`<button class="area" data-a="${k}" aria-pressed="${area===k}" style="--c:var(--${k})"><i></i>${AREAS[k][0]}</button>`).join('');
   $('cal').innerHTML=`<div class="nav"><button data-m="-1" aria-label="Previous month" ${month<=today.slice(0,7)?'disabled':''}>‹</button><h2>${fmt(month+'-01',{month:'long',year:'numeric'})}</h2><button data-m="1" aria-label="Next month" ${month>=last?'disabled':''}>›</button></div><div class="grid">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>`<span>${x}</span>`).join('')}${'<span class="d"></span>'.repeat(first)}${Array.from({length:len},(_,i)=>{const d=month+'-'+String(i+1).padStart(2,'0');return n[d]?`<button data-d="${d}" style="background:${fill([...new Set(n[d])])}" aria-pressed="${pick===d}" aria-label="${day(d)}, ${n[d].length} show${n[d].length>1?'s':''}">${i+1}</button>`:`<span class="d${d===today?' now':''}">${i+1}</span>`}).join('')}</div>`;
-  $('count').textContent=`${list.length} upcoming show${list.length===1?'':'s'}${pick?' on '+day(pick):''}`+($('type').value?'. Shows that don’t list their card types are hidden.':'');
+  $('count').textContent=`${list.length} upcoming show${list.length===1?'':'s'}${pick?' on '+day(pick):on('weekend')?`, ${day(fri)} to ${day(sun)}`:''}`+($('type').value?'. Shows that don’t list their card types are hidden.':'');
   const g={};list.forEach(s=>(g[fmt(s.left[0][0],{month:'long',year:'numeric'})]??=[]).push(s));
   $('list').innerHTML=Object.entries(g).map(([k,a])=>`<section class="month"><h2>${k}</h2><div class="shows">${a.map(row).join('')}</div></section>`).join('')||'<p class="none">No shows match. Try clearing the filters.</p>';
 };
 const maps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.v.join(', ')+', BC');
 const s0=all[0],away=s0?Math.round((D(s0.left[0][0])-D(today))/864e5):0;$('next').innerHTML=s0?`<span>Next up, ${away<1?'today':away<2?'tomorrow':`in ${away} days`}</span><span class="big">${esc(s0.name)}</span>${s0.left.map(d=>`<b>${day(d[0])}, ${hours(d)}</b>`).join('')}<span>${esc(s0.v[0])}, ${esc(s0.v[2])}</span><div class="go"><a href="${esc(s0.url)}" target="_blank" rel="noopener">Show page</a><a href="${maps(s0)}" target="_blank" rel="noopener">Directions</a></div>`:'No upcoming shows on the list.';
-const mq=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
-const label=()=>{$('theme').textContent=dark()?'Light mode':'Dark mode';document.querySelector('meta[name=theme-color]').content=dark()?'#232b4a':'#cfe5ff'};
-$('theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('bc-theme',root.dataset.theme)}catch{}label()};mq.addEventListener('change',label);label();
 for(const i of['q','city','type'])$(i).addEventListener('input',()=>{pick='';draw()});
-for(const i of['free','saved'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',!on(i));pick='';draw()};
+for(const i of['weekend','free','saved'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',!on(i));if(i==='weekend'&&on(i))month=(all.flatMap(s=>s.left).map(d=>d[0]).filter(wknd).sort()[0]||fri).slice(0,7);pick='';draw()};
 $('areas').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;area=area===a?'':a;$('city').value='';pick='';draw();$('areas').querySelector(`[data-a="${a}"]`).focus()};
-$('clear').onclick=()=>{for(const i of['q','city','type'])$(i).value='';for(const i of['free','saved'])$(i).setAttribute('aria-pressed',false);area=pick='';draw()};
+$('clear').onclick=()=>{for(const i of['q','city','type'])$(i).value='';for(const i of['weekend','free','saved'])$(i).setAttribute('aria-pressed',false);area=pick='';draw()};
 $('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.d?`[data-d="${b.dataset.d}"]`:`[data-m="${b.dataset.m}"]`;if(b.dataset.m)month=step(+b.dataset.m);else pick=pick===b.dataset.d?'':b.dataset.d;draw();$('cal').querySelector(k)?.focus()};
-$('list').onclick=e=>{const i=e.target.dataset.save;if(!i)return;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem('bc-saved',JSON.stringify(saved))}catch{}draw();[...document.querySelectorAll('[data-save]')].find(b=>b.dataset.save===i)?.focus()};
-draw();
+$('list').onclick=async e=>{const b=e.target.closest('button'),find=k=>all.find(s=>s.slug===k);
+  if(b?.dataset.ics){const s=find(b.dataset.ics),u=URL.createObjectURL(new Blob([ics(s)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=s.slug+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);return}
+  if(b?.dataset.share){const s=find(b.dataset.share),url=location.origin+location.pathname+'#'+s.slug;
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:s.name,text:`${s.name}, ${day(s.left[0][0])}, ${s.v[2]}`,url})}catch{}return}
+    try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch{history.replaceState(null,'',url);b.textContent='Link is in the address bar'}setTimeout(()=>b.textContent='Share',2500);return}
+  const i=b?.dataset.save;if(!i)return;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem('bc-saved',JSON.stringify(saved))}catch{}draw();[...document.querySelectorAll('[data-save]')].find(b=>b.dataset.save===i)?.focus()};
+// A link such as #burnaby-card-show-2027-01-24 opens that show.
+const open=()=>{let k;try{k=decodeURIComponent(location.hash.slice(1))}catch{}if(!k)return;$('clear').onclick();const el=all.some(s=>s.slug===k)&&$(k);
+  if(!el){warn('The show in that link is over, or its date has changed. Here’s everything coming up.');return}
+  el.classList.add('hit');el.scrollIntoView({block:'center'})};
+draw();open();addEventListener('hashchange',open);
 }</script></body></html>
