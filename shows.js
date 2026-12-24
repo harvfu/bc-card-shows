@@ -5,7 +5,7 @@
 // A show that runs on several separate days a month at one venue gets one entry per month, with all its days listed.
 // MAJOR: names of the big events (about 200 tables or more, or a large multi-day convention). They get a "Major show" label.
 const MAJOR = ["HobbyCon", "Collecttopia", "Vancity Card Show", "Mega Miraj"];
-const CHECKED = "2026-12-21";
+const CHECKED = "2026-12-24";
 const VENUES = {
   casino:   ["Grand Villa Casino Conference Centre", "4331 Dominion St", "Burnaby"],
   bonsor:   ["Bonsor Recreation Centre", "6550 Bonsor Ave", "Burnaby"],
@@ -22,6 +22,9 @@ const VENUES = {
   sheraton: ["Sheraton Guildford Hotel", "15269 104 Ave", "Surrey"],
   ukr:      ["Ukrainian Cultural Centre", "3277 Douglas St", "Victoria"],
   nest:     ["The Nest Sports", "4920 Canoe Pass Way", "Tsawwassen"],
+  siteb:    ["Site B Community Centre", "3012 Murray St", "Port Moody"],
+  nikkei:   ["Nikkei National Museum & Cultural Centre", "6688 Southoaks Cres", "Burnaby"],
+  fraser:   ["Fraserview Banquet Hall", "8240 Fraser St", "Vancouver"],
   canada:   ["Canada Place", "999 Canada Place", "Vancouver"],
   vcc:      ["Vancouver Convention Centre", "1055 Canada Place", "Vancouver"],
   capri:    ["Coast Capri Hotel", "1171 Harvey Ave", "Kelowna"],
@@ -52,9 +55,13 @@ add("PokeKon-Fest", "exec", [["2027-02-20", "10:00", "17:00"]], "$20", [T], "org
 add("The Vault Card Show", "flea", [["2027-02-21", "11:00", "17:00"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/", "VIP entry at 10:30 am. Ticket prices not announced yet.");
 add("The Vault Card Show", "round", [["2027-03-21", "11:00", "17:00"]], "", [T, S], "organizer", "https://www.thevaultcardshow.ca/", "VIP entry at 10:30 am. Ticket prices not announced yet.");
 add("Okanagan Collectors Fest", "capri", [["2027-02-20", "09:00", "16:00"], ["2027-02-21", "09:00", "16:00"]], "Free", [T, S], "organizer", "https://www.vaultedgems.com/show");
-add("HobbyCon", "nest", [["2027-02-26"], ["2027-02-27"], ["2027-02-28"]], "", [T], "vendor", "https://gen2cards.com/pages/card-shows", "Listed by two BC shops with tables there. Hours and tickets not found yet.");
+add("HobbyCon", "nest", [["2027-02-26", "16:00", "20:00"], ["2027-02-27", "10:00", "18:00"], ["2027-02-28", "10:00", "16:00"]], "Free", [T], "organizer", "https://hobbyconevents.com/events-schedule", "Free parking.");
+for (const [d, a, b] of [["2027-02-21", "11:00", "17:00"], ["2027-03-21", "11:00", "17:00"], ["2027-04-18"], ["2027-05-22", "11:00", "17:00"]])
+  add("NextGen Card Show", "siteb", [a ? [d, a, b] : [d]], "$5", [T], "organizer", "https://www.nextgencardshow.ca/buy-tickets", "Tickets aren't on sale yet. Kids 10 and under free with an adult." + (d === "2027-04-18" ? " The organizer lists this date on its ticket page but not its home page, and hours aren't posted yet." : " 75+ vendors."));
+for (const [d, v] of [["2027-01-30", "nikkei"], ["2027-02-20", "fraser"], ["2027-04-10", "nikkei"]])
+  add("Side Quest Card Show", v, [[d, "10:00", "17:00"]], "", [T], "organizer", "https://www.sidequestcardshow.com/shows/", "Raffle at 3 pm. Ticket prices not announced yet.");
 add("Collecttopia", "canada", [["2027-06-25", "14:00", "20:00"], ["2027-06-26", "10:00", "20:00"], ["2027-06-27", "10:00", "20:00"]], "Paid; see the ticket page", [T], "organizer", "https://www.collecttopia.ca/ticketing", "Over 500 vendor tables, panels and creator meet and greets. Kids 6 and under free with an adult.");
-add("Vancity Card Show", "vcc", [["2027-09-10", "14:00", "20:00"], ["2027-09-11"], ["2027-09-12"]], "", [T, S], "directory", "https://canadacardshows.com/shows/vancity-card-show-vancouver/", "The organizer's site still shows 2026, so treat these dates as tentative.");
+add("Vancity Card Show", "vcc", [["2027-09-10", "14:00", "20:00"], ["2027-09-11", "10:00", "18:00"], ["2027-09-12", "10:00", "17:00"]], "", [T, S], "directory", "https://cardshows.gg/events/vancity-card-show-vancouver-2027-09-10", "The organizer's site still shows 2026, so treat these dates and hours as tentative.");
 add("The Killarney Card Show", "killarney", [["2027-04-04", "11:00", "17:00"]], "Free", [T], "directory", "https://cardshows.gg/events/the-killarney-card-show-vancouver-2027-04-04", "In the gymnasium.");
 add("Sea to Sky Pokemon Card Show", "squamish", [["2027-01-09", "12:00", "15:00"]], "Free", [T], "directory", "https://canadacardshows.com/shows/sea-to-sky-pokemon-card-show-squamish/", "About 50 vendor tables. Free parking.");
 // Coastal's dates, hours and free entry are all on the organizer's 2027 poster (the Facebook link).
